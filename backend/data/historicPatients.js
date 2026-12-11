@@ -1,0 +1,32 @@
+export const historicPatients = [
+  // Page 1 - Dr. Mallewar Sir (13 SEP 2026)
+  { fullName: "Nisha Rokde", address: "Ram", age: 58, sex: "F", fees: 200, paymentMode: "Cash", doctorName: "Dr. Mallewar Sir", visitDate: "13 SEP 2026" },
+  { fullName: "Bhagwat Vaidhya", address: "Shioni", age: 62, sex: "F", fees: 200, paymentMode: "Cash", doctorName: "Dr. Mallewar Sir", visitDate: "13 SEP 2026" },
+  { fullName: "Shobhelal Kodwate", address: "Shioni", age: 59, sex: "M", fees: 200, paymentMode: "Cash", doctorName: "Dr. Mallewar Sir", visitDate: "13 SEP 2026" },
+  { fullName: "Anusaya Manapure", address: "Ram", age: 60, sex: "F", fees: 200, paymentMode: "Cash", doctorName: "Dr. Mallewar Sir", visitDate: "13 SEP 2026" },
+  { fullName: "Rohit Mehune", address: "Pathgowan", age: 24, sex: "M", fees: 200, paymentMode: "Online", doctorName: "Dr. Mallewar Sir", visitDate: "13 SEP 2026" },
+  { fullName: "Vinod Sahare", address: "Ipp", age: 43, sex: "M", fees: 200, paymentMode: "Cash", doctorName: "Dr. Mallewar Sir", visitDate: "13 SEP 2026" },
+  { fullName: "Ashwini Nanwatkar", address: "Ram", age: 23, sex: "F", fees: 200, paymentMode: "Cash", doctorName: "Dr. Mallewar Sir", visitDate: "13 SEP 2026" },
+  { fullName: "Tanmay Bankhede", address: "Kardi", age: 17, sex: "M", fees: 200, paymentMode: "Cash", doctorName: "Dr. Mallewar Sir", visitDate: "13 SEP 2026" },
+  { fullName: "Nandkishor Deshmukh", address: "Ram", age: 69, sex: "M", fees: 200, paymentMode: "Cash", doctorName: "Dr. Mallewar Sir", visitDate: "13 SEP 2026" },
+  { fullName: "Nilu Jain", address: "Ram", age: 42, sex: "F", fees: 200, paymentMode: "Cash", doctorName: "Dr. Mallewar Sir", visitDate: "13 SEP 2026" },
+  { fullName: "Tarnum Maladhari", address: "Ram", age: 27, sex: "F", fees: 200, paymentMode: "Cash", doctorName: "Dr. Mallewar Sir", visitDate: "13 SEP 2026" },
+  { fullName: "Swarnika Lonare", address: "Chitakhed", age: 16, sex: "F", fees: 200, paymentMode: "Cash", doctorName: "Dr. Mallewar Sir", visitDate: "13 SEP 2026" },
+  { fullName: "Jyoti Shende", address: "Ram", age: 37, sex: "F", fees: 200, paymentMode: "Online", doctorName: "Dr. Mallewar Sir", visitDate: "13 SEP 2026" },
+  { fullName: "Dhyaneshwari Natkar", address: "Khari", age: 28, sex: "F", fees: 200, paymentMode: "Cash", doctorName: "Dr. Mallewar Sir", visitDate: "13 SEP 2026" },
+  { fullName: "Kiranlata Shukla", address: "Walaitola", age: 60, sex: "F", fees: 200, paymentMode: "Cash", doctorName: "Dr. Mallewar Sir", visitDate: "13 SEP 2026" },
+  { fullName: "Ritwik Jaiswal", address: "Mansar", age: 15, sex: "M", fees: 200, paymentMode: "Cash", doctorName: "Dr. Mallewar Sir", visitDate: "13 SEP 2026" },
+  { fullName: "Zehra Qureshi", address: "Ram", age: 0, ageDisplay: "5M", sex: "F", fees: 200, paymentMode: "Online", doctorName: "Dr. Mallewar Sir", visitDate: "13 SEP 2026" },
+  { fullName: "Ravindra Warade", address: "Partada", age: 49, sex: "M", fees: 200, paymentMode: "Online", doctorName: "Dr. Mallewar Sir", visitDate: "13 SEP 2026" },
+  { fullName: "Lata Giri", address: "Mahuli", age: 61, sex: "F", fees: 200, paymentMode: "Cash", doctorName: "Dr. Mallewar Sir", visitDate: "13 SEP 2026" },
+  { fullName: "Kunal Matre", address: "Ram", age: 24, sex: "M", fees: 200, paymentMode: "Cash", doctorName: "Dr. Mallewar Sir", visitDate: "13 SEP 2026" },
+  { fullName: "Chandrakala Sakrodiya", address: "Ram", age: 40, sex: "F", fees: 200, paymentMode: "Cash", doctorName: "Dr. Mallewar Sir", visitDate: "13 SEP 2026" },
+  { fullName: "Rasika Waghmare", address: "Chitakhed", age: 34, sex: "F", fees: 200, paymentMode: "Online", doctorName: "Dr. Mallewar Sir", visitDate: "13 SEP 2026" },
+
+  // Page 2 - Dr. Awchat Sir (13 SEP 2026)
+  { fullName: "Lalita Katwale", address: "Macoargao", age: 50, sex: "F", fees: 300, paymentMode: "Cash", doctorName: "Dr. Awchat Sir", visitDate: "13 SEP 2026" },
+  { fullName: "Mohan Burade", address: "Nerla", age: 44, sex: "M", fees: 300, paymentMode: "Online", doctorName: "Dr. Awchat Sir", visitDate: "13 SEP 2026" },
+  { fullName: "Neha Fulbel", address: "Mouda", age: 19, sex: "F", fees: 300, paymentMode: "Cash", doctorName: "Dr. Awchat Sir", visitDate: "13 SEP 2026" },
+  { fullName: "Shubhangi Dhurve", address: "Sherpaiwadi", age: 28, sex: "F", fees: 300, paymentMode: "Cash", doctorName: "Dr. Awchat Sir", visitDate: "13 SEP 2026" },
+  { fullName: "Nandini Choudhary", address: "Mansar", age: 20, sex: "F", fees: 300, paymentMode: "Cash", doctorName: "Dr. Awchat Sir", visitDate: "13 SEP 2026" },
+];

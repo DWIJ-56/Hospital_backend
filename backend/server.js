@@ -3,6 +3,9 @@ import express from "express";
 import cors from "cors";
 import dotenv from "dotenv";
 import connectDB from "./config/db.js";
+import patientRoutes from "./routes/patientRoutes.js";
+import doctorRoutes from "./routes/doctorRoutes.js";
+import adminRoutes from "./routes/adminRoutes.js";
 
 // Load environment variables
 dotenv.config();
@@ -21,6 +24,11 @@ app.use(express.json());
 app.get("/", (req, res) => {
   res.send("Hospital Management System Backend is Running!");
 });
+
+// API routes
+app.use("/api/patients", patientRoutes);
+app.use("/api/doctors", doctorRoutes);
+app.use("/api/admin", adminRoutes);
 
 // Start server after MongoDB connection
 const startServer = async () => {
