@@ -5,6 +5,7 @@ import { useState } from "react";
 function PatientRegister() {
 
     const [errors, setErrors] = useState({});
+    const [status, setStatus] = useState(null);
 
     // Regular Expressions
     const nameRegex = /^[A-Za-z]+(?:[ '-][A-Za-z]+)*$/;
@@ -12,8 +13,9 @@ function PatientRegister() {
     const phoneRegex = /^[0-9]{10}$/;
     const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
 
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault();
+        setStatus(null);
 
         const form = e.target;
 
@@ -21,6 +23,7 @@ function PatientRegister() {
         const email = form.email.value.trim();
         const phone = form.phone.value.trim();
         const age = Number(form.age.value);
+        const sex = form.sex.value;
         const password = form.password.value;
 
         let newErrors = {};
@@ -41,8 +44,13 @@ function PatientRegister() {
         }
 
         // Age Validation
-        if (!Number.isInteger(age) || age < 1 || age > 120) {
-            newErrors.age = "Age must be between 1 and 120.";
+        if (!Number.isInteger(age) || age < 0 || age > 120) {
+            newErrors.age = "Age must be between 0 and 120.";
+        }
+
+        // Sex Validation
+        if (!sex) {
+            newErrors.sex = "Please select sex.";
         }
 
         // Password Validation
@@ -54,14 +62,42 @@ function PatientRegister() {
         setErrors(newErrors);
 
         if (Object.keys(newErrors).length === 0) {
-            alert("Patient registration details are valid!");
-            form.reset();
+            try {
+                const res = await fetch("http://localhost:5000/api/patients/register", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ fullName: name, email, phone, age, sex, password }),
+                });
+                const data = await res.json();
+
+                if (res.status === 409 && data.alreadyRegistered) {
+                    setStatus({ type: "warning", text: data.message });
+                    return;
+                }
+
+                if (!res.ok) {
+                    setStatus({ type: "error", text: data.message || "Registration failed." });
+                    return;
+                }
+
+                setStatus({ type: "success", text: data.message });
+                form.reset();
+            } catch {
+                setStatus({ type: "error", text: "Unable to connect to server." });
+            }
         }
     };
 
     return (
         <div>
             <h1>Patient Registration</h1>
+
+            {status && (
+                <p style={{ color: status.type === "success" ? "green" : status.type === "warning" ? "orange" : "red", fontWeight: "bold" }}>
+                    {status.text}{" "}
+                    {status.type === "warning" && <Link to="/">Go to Login</Link>}
+                </p>
+            )}
 
             <form onSubmit={handleSubmit} noValidate>
 
@@ -101,11 +137,21 @@ function PatientRegister() {
                     type="number"
                     name="age"
                     placeholder="Age"
-                    min="1"
+                    min="0"
                     max="120"
                     required
                 />
                 {errors.age && <p style={{ color: "red" }}>{errors.age}</p>}
+                <br />
+
+                {/* Sex */}
+                <select name="sex" defaultValue="" required>
+                    <option value="" disabled>Select Sex</option>
+                    <option value="M">Male (M)</option>
+                    <option value="F">Female (F)</option>
+                    <option value="Other">Other</option>
+                </select>
+                {errors.sex && <p style={{ color: "red" }}>{errors.sex}</p>}
                 <br />
 
                 {/* Password */}
